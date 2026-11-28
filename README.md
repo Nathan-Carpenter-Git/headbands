@@ -27,13 +27,13 @@ Categories with more than 40 cards are dealt round robin into parts of at most 4
 The deal is deterministic, so a part always holds the same cards.
 The lobby picker shows each category as one row with its parts as toggles.
 
-Some of those files are generated from Wikidata (CC0) by `scripts/build-wikidata-pools.mjs`, ranked by popularity so the cards are ones people will recognize.
-Run it with `node scripts/build-wikidata-pools.mjs`, optionally followed by category ids.
-Existing files are skipped unless you pass `--force`.
+Every pool is written by hand.
+A card belongs in a pool only if it clearly fits the category and a typical group could guess it with yes or no questions.
+Skip obscure picks, near duplicates of another card in the same pool (such as "Cobweb" next to "Spider Web"), and numbered sequels.
 
 `node scripts/check-card-pools.mjs` is the quality gate.
-It prints only counts, never card text, and `--fix` removes or repairs flagged cards.
-Run it after adding or regenerating any pool.
+It prints only counts, never card text, and `--fix` removes flagged cards.
+Run it after adding or changing any pool.
 
 ## Running it locally
 

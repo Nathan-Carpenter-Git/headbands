@@ -128,10 +128,10 @@ export interface SpybandsRoundStateDTO {
   /** The shared card, or null when the viewer is the spy and isn't guessing it yet. */
   card: string | null;
   /**
-   * The spy's shortlist: the card plus up to 19 others from the category, shuffled, so the spy
-   * knows it's one of these. Null for everyone else.
+   * The shortlist: the card plus up to 19 others from the category, shuffled. Everyone sees it, so
+   * the spy knows the card is one of these and everyone else knows what the spy is choosing from.
    */
-  candidates: string[] | null;
+  candidates: string[];
   /** Votes needed to swap the card, and to lock in an accusation: more than half the players. */
   majority: number;
   players: SpybandsPlayerViewDTO[];

@@ -446,16 +446,16 @@ test("only the spy can guess, only while voting, and not once a vote is locking 
   assert.equal(round(spy).card, null);
 });
 
-test("the spy sees the card hidden among 20 possible cards, and nobody else gets the list", async () => {
+test("everyone sees the same 20 possible cards, with the real card among them", async () => {
   const clients = await spybandsLobby(3);
   const { spy, others } = await startRound(clients);
   const card = round(others[0]).card!;
 
-  const candidates = round(spy).candidates!;
+  const candidates = round(spy).candidates;
   assert.equal(candidates.length, SPYBANDS_RULES.spyCandidates);
   assert.equal(new Set(candidates).size, candidates.length);
   assert.ok(candidates.includes(card));
-  for (const c of others) assert.equal(round(c).candidates, null);
+  for (const c of others) assert.deepEqual(round(c).candidates, candidates);
 
   // A swap changes the card and re-rolls the spy, so the list is rebuilt around the new one.
   for (const c of clients) send(c, { type: "spyVoteSwap", vote: true });
@@ -465,7 +465,8 @@ test("the spy sees the card hidden among 20 possible cards, and nobody else gets
   const informed = clients.find((c) => c !== newSpy)!;
   const newCard = round(informed).card!;
   assert.notEqual(newCard, card);
-  assert.ok(round(newSpy).candidates!.includes(newCard));
+  assert.ok(round(newSpy).candidates.includes(newCard));
+  assert.deepEqual(round(informed).candidates, round(newSpy).candidates);
 });
 
 test("a category smaller than the spy's list shows the spy every card in it", async () => {
@@ -475,7 +476,7 @@ test("a category smaller than the spy's list shows the spy every card in it", as
   send(clients[0], { type: "updateSettings", settings: { categoryIds: ["custom-small"] } });
   await wait(30);
   const { spy } = await startRound(clients);
-  assert.deepEqual([...round(spy).candidates!].sort(), [...cards].sort());
+  assert.deepEqual([...round(spy).candidates].sort(), [...cards].sort());
 });
 
 test("the leader can kick a player, who is told why and lands outside the lobby", async () => {

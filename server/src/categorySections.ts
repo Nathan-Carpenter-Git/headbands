@@ -97,6 +97,7 @@ export const CATEGORY_SECTIONS: Record<string, string[]> = {
   "Places & Occasions": [
     "countries",
     "landmarks",
+    "locations",
     "holidays-and-celebrations",
     "christmas-and-winter",
     "halloween",

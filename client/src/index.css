@@ -1123,9 +1123,19 @@ input {
 
 /* Phones keep :hover on whatever was last tapped, which would tint a card that was just uncrossed. */
 @media (hover: hover) {
-  .candidate:hover {
+  button.candidate:hover {
     background: var(--color-surface-hover);
   }
+}
+
+.candidate.is-static {
+  display: block;
+  cursor: default;
+}
+
+.candidate.is-card {
+  border-color: var(--color-accent);
+  background: var(--color-accent-muted);
 }
 
 .candidate[aria-pressed="true"] {

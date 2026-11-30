@@ -20,9 +20,9 @@ export function SpybandsRoundView({ round }: { round: SpybandsRoundStateDTO }) {
       </div>
 
       <SecretCard round={round} />
-      {round.candidates && round.card === null && (
-        <CandidateList candidates={round.candidates} roundNumber={round.roundNumber} />
-      )}
+      {round.isSpy
+        ? round.card === null && <CandidateList candidates={round.candidates} roundNumber={round.roundNumber} />
+        : round.card !== null && <SpyShortlist candidates={round.candidates} card={round.card} />}
 
       {round.stage === "choosing" ? <ChoosingStage round={round} me={me} /> : <VotingStage round={round} />}
     </div>
@@ -67,7 +67,7 @@ function SecretCard({ round }: { round: SpybandsRoundStateDTO }) {
         <span className="secret-card-label">Your role</span>
         <span className="secret-card-value">Spy</span>
         <span className="secret-card-hint">
-          The card is one of the {round.candidates?.length ?? 0} below. Work out which from what everyone says, without
+          The card is one of the {round.candidates.length} below. Work out which from what everyone says, without
           getting caught.
         </span>
       </div>
@@ -134,6 +134,31 @@ function CandidateList({ candidates, roundNumber }: { candidates: string[]; roun
         ))}
       </ul>
       <p className="empty-hint">Tap a card to cross it out. Tap it again to bring it back.</p>
+    </div>
+  );
+}
+
+/** What the spy is choosing from, so everyone else knows how vague their clues need to be. */
+function SpyShortlist({ candidates, card }: { candidates: string[]; card: string }) {
+  return (
+    <div className="card">
+      <div className="row-between">
+        <h2>What the spy sees</h2>
+        <span className="tally">{candidates.length} cards</span>
+      </div>
+      <ul className="candidate-list">
+        {candidates.map((c) => (
+          <li key={c}>
+            <span
+              className={`candidate is-static${c === card ? " is-card" : ""}`}
+              aria-label={c === card ? `${c}, the card` : undefined}
+            >
+              {c}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="empty-hint">The spy knows it's one of these. Don't give away which.</p>
     </div>
   );
 }

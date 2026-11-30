@@ -76,7 +76,7 @@ interface SpybandsGame {
   categoryCards: string[];
   /** Cards not yet shown this round, drawn from when a swap vote passes. */
   swapPile: string[];
-  /** What the spy sees: the card hidden among others, rebuilt whenever the card changes. */
+  /** The card hidden among others, shown to everyone and rebuilt whenever the card changes. */
   candidates: string[];
   spyId: string;
   /** Kept separately so the results can still name the spy if they leave mid-round. */
@@ -486,7 +486,7 @@ export class LobbyManager {
         stage: game.stage,
         isSpy,
         card: isSpy && !game.guess ? null : game.card,
-        candidates: isSpy ? game.candidates : null,
+        candidates: game.candidates,
         majority: majorityOf(game.players.size),
         players: [...game.players.entries()].map(
           ([id, sp]): SpybandsPlayerViewDTO => ({
